@@ -51,21 +51,22 @@ export default async function About() {
       <h1>About Me 🐻</h1>
 
       <p>
-        Hey there, this is Bugbear. Welcome to my humble little corner of the
-        internet—Bugbear&apos;s Bookshelf.
+        Heyy, this is Prisha. Welcome to my cozy little corner of the
+        internet—Bugbear&apos;s Bookshelf. Come in, sit down, 
+        and ignore the coffee stain. Both of us have had a long day.
       </p>
 
       <p>
-        You might be wondering, why “Bugbear”? It&apos;s a name that stuck with me
-        after listening to Bugbear by Chloe Moriondo. The singer talks about how she
-        constantly feels &quot;braindead&quot; next to other people.
+        The name “Bugbear” comes from a Chloe Moriondo song. The singer 
+        talks about how she constantly feels &quot;braindead&quot; next to 
+        other people. Cute.
       </p>
 
       {QUOTE && <blockquote>{QUOTE}</blockquote>}
 
       <p>
         The song&apos;s chill, almost mocking tone makes light of things that are
-        actually kind of serious—feeling out of place, a little lost, a little
+        actually kind of serious, feeling out of place, a little lost, a little
         slower to pick up on things that seem effortless to others. And yes, that
         hit a little too close to home.
       </p>
@@ -79,25 +80,19 @@ export default async function About() {
       <p className="runhead">About Me · continued</p>
 
       <p>
-        Not because I think I&apos;m stupid—I know I&apos;m not. But sometimes, my
-        words come out wrong, or I struggle with the most basic everyday things
-        like directions, organizing my stuff, or making quick decisions. I like
-        thinking things through, picking apart details, and observing people more
-        than my surroundings. It&apos;s funny how that works.
+        I get lost in buildings I&apos;ve been in many times. Picking what
+        to eat can take me twenty minutes. I&apos;m also the person who did
+        well in school, which has never once helped me find an exit.
       </p>
 
       <p>
-        I&apos;m not one to brag, but I&apos;m what you call &quot;academically
-        gifted&quot;, I&apos;m adept at solving problems, and my head is full of all
-        sorts of random knowledge, but I never feel the need to prove it. Maybe
-        that&apos;s why I&apos;m sometimes mistaken for being naive, quiet, or just
-        “there.” This is why her song stuck with me like superglue. But that&apos;s
-        okay. This blog is my way of creating a space that&apos;s mine—a place where
-        I can talk about books, thoughts, tech, and everything in between.
+        I used to think those two things should cancel each other out. Now I think
+        I&apos;m just slow in the moment and thorough afterwards. I&apos;m usually the quiet
+        one in the room, which means I notice a lot, and mostly that&apos;s what the writing is for.
       </p>
 
       <p>
-        And who knows? Maybe one day, I&apos;ll prove just how smart I really am.
+        Make yourself at home. Please don&apos;t ask me for directions.
       </p>
 
       <p className="obsign">
