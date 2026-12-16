@@ -1900,3 +1900,53 @@ a.libcard__row:focus-visible .stamp {
 }
 .swatch input:checked + span { border-color: var(--color-accent); transform: translateY(-5px); }
 .swatch input:focus-visible + span { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+/* ============ ADMIN: BOOK SIZE PICKER ============ */
+.sizeprev {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 205px;
+  padding: 10px 0 0;
+  border-bottom: 10px solid #3d2416;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px 6px 0 0;
+}
+
+.sizeprev__ghost {
+  display: block;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.sizeprev__book {
+  position: relative;
+  display: block;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, var(--b), var(--a) 35%, var(--a) 65%, var(--b));
+  box-shadow: 0 0 0 1px rgba(201, 163, 95, 0.3);
+}
+.sizeprev__book::before,
+.sizeprev__book::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-gold);
+  opacity: 0.8;
+}
+.sizeprev__book::before { top: 6px; }
+.sizeprev__book::after { bottom: 6px; }
+
+.sizerow {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 4rem;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0.5rem;
+}
+.sizerow input[type='range'] { width: 100%; padding: 0; accent-color: var(--color-accent); }
+.sizerow output { font-variant-numeric: tabular-nums; }
+
+.sizeauto { margin-top: 0.4rem; font-size: 1rem; }

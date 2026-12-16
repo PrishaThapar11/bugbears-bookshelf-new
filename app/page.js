@@ -18,6 +18,8 @@ export default async function Home() {
     date: formatDate(p.published_on),
     featured: featured?.id === p.id,
     spine_color: p.spine_color ?? null,
+    book_height: p.book_height ?? null,
+    book_width: p.book_width ?? null,
   }));
 
   return (

@@ -5,6 +5,7 @@ import { useFormStatus } from 'react-dom';
 import { COVERS } from '../lib/books';
 import Markdown from './Markdown';
 import CoverUploader from './CoverUploader';
+import BookSizePicker from './BookSizePicker';
 
 const IMAGES = [
   '/images/home.jpg',
@@ -150,7 +151,12 @@ export default function PostForm({ action, post, error, submitLabel }) {
           ))}
         </div>
       </div>
-
+       <BookSizePicker
+        slug={p.slug}
+        height={p.book_height}
+        width={p.book_width}
+        spine={p.spine_color}
+      />
       <div className="form-field">
         <label htmlFor="excerpt">Excerpt (shown on cards and link previews)</label>
         <textarea id="excerpt" name="excerpt" rows={4} defaultValue={p.excerpt ?? ''} />

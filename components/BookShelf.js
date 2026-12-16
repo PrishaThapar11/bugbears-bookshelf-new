@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { coverFor, hash } from '../lib/books';
+import { coverFor, bookSize } from '../lib/books';
 import { useSound } from './SoundProvider';
 
 const BOOKS_PER_SHELF = 6;
@@ -29,10 +29,8 @@ export default function BookShelf({ books }) {
         <div className="shelf" key={i}>
           <div className="shelf__books">
             {row.map((book) => {
-              const h = hash(book.slug);
               const cover = coverFor(book.slug, book.spine_color);
-              const height = 250 + ((h >>> 3) % 70);
-              const width = 56 + ((h >>> 7) % 24);
+              const { height, width } = bookSize(book.slug, book.book_height, book.book_width);
 
               return (
                 <Link

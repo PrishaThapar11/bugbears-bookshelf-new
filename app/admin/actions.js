@@ -38,7 +38,12 @@ function parseTags(raw) {
   }
   return [...seen].slice(0, MAX_TAGS);
 }
-
+// a whole number between min and max, or null if it isn't a number
+function clampInt(v, min, max) {
+  const n = Math.round(Number(v));
+  if (!Number.isFinite(n)) return null;
+  return Math.min(max, Math.max(min, n));
+}
 function isFile(v) {
   return v && typeof v === 'object' && typeof v.arrayBuffer === 'function' && v.size > 0;
 }
@@ -110,6 +115,8 @@ async function readForm(formData, supabase, errorPath) {
     published: formData.get('published') === 'on',
     tags: parseTags(formData.get('tags')),
     spine_color: SPINE_KEYS.includes(spine) ? spine : null,
+    book_height: formData.get('auto_size') === 'on' ? null : clampInt(formData.get('book_height'), 200, 420),
+    book_width: formData.get('auto_size') === 'on' ? null : clampInt(formData.get('book_width'), 44, 120),
   };
 }
 
