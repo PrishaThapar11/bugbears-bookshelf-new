@@ -4,8 +4,7 @@ A personal book-review and essay blog with a dark-academia "library" design, bui
 
 **Live site:** https://bugbears-bookshelf-new.vercel.app
 
-<!-- Add a screenshot: save it as docs/screenshot.png, then uncomment the next line -->
-<!-- ![Home page](docs/screenshot.png) -->
+https://github.com/user-attachments/assets/827ee0a8-b047-4322-a649-f53650bf327e
 
 ## Features
 
@@ -94,7 +93,7 @@ GitHub Actions runs lint and a production build on every push and pull request, 
 
 ## Roadmap
 
-- [ ] Upgrade to a patched Next.js major version
+- [ ] Upgrade to the latest Next.js major version
 - [ ] Unit tests for the pure helpers (`slugify`, `parseTags`, search sanitiser)
 - [ ] Custom domain and sending email from it
 - [ ] Newsletter sign-up
