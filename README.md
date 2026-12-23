@@ -4,7 +4,7 @@ A personal book-review and essay blog with a dark-academia "library" design, bui
 
 **Live site:** https://bugbears-bookshelf-new.vercel.app
 
-https://github.com/user-attachments/assets/827ee0a8-b047-4322-a649-f53650bf327e
+<img width="1917" height="968" alt="Screenshot 2026-12-23 182753" src="https://github.com/user-attachments/assets/a76c0ed6-832f-42fc-8614-161a5914ca72" />
 
 ## Features
 
