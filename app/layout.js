@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import Atmosphere from '../components/Atmosphere';
 import PageTurn from '../components/PageTurn';
 import SoundProvider from '../components/SoundProvider';
+import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL, SITE_NAME } from '../lib/site';
 
 const cormorant = Cormorant_Garamond({
@@ -78,6 +79,7 @@ export default function RootLayout({ children }) {
           <Atmosphere />
           <PageTurn />
         </SoundProvider>
+        <Analytics />
       </body>
     </html>
   );

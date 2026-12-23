@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bugbear's Bookshelf
 
-## Getting Started
+A personal book-review and essay blog with a dark-academia "library" design, built from scratch with Next.js and Supabase.
 
-First, run the development server:
+**Live site:** https://bugbears-bookshelf-new.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<!-- Add a screenshot: save it as docs/screenshot.png, then uncomment the next line -->
+<!-- ![Home page](docs/screenshot.png) -->
+
+## Features
+
+**Readers**
+- Bookshelf home page, blog list with tag filtering, and full-text search
+- Markdown posts with reading time, tags and per-post share previews (Open Graph images)
+- Comments, held for approval before they appear
+- RSS feed, sitemap, robots.txt and structured data for search engines
+- Optional page-turn and candle sounds (off by default)
+
+**Author (admin at `/admin`)**
+- Create, edit, publish and delete posts, with cover image upload and spine colour picker
+- Moderate comments (approve, hide, delete)
+- Manage the "currently reading" shelf shown on the About page
+- Email alert when a new comment arrives
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 14 (App Router, Server Components, Server Actions) |
+| Database, auth, file storage | Supabase (Postgres + Row Level Security) |
+| Hosting | Vercel |
+| Email alerts | Resend |
+| Analytics | Vercel Web Analytics |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  Visitor --> Vercel["Next.js on Vercel"]
+  Vercel -->|"read published posts, approved comments"| DB[("Supabase Postgres")]
+  Visitor -->|"submit comment (held for approval)"| Vercel
+  Admin --> Vercel
+  Vercel -->|"writes, only as the admin user"| DB
+  Vercel --> Storage[("Supabase Storage: covers")]
+  Vercel -->|"new comment alert"| Resend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Security model
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- The Supabase anon key is public by design. **Row Level Security is what protects the data**: the public can only read published posts, approved comments and the reading list, and can only insert unapproved comments. Only the admin account can write anything else, including cover uploads.
+- Every admin page and server action calls `requireAdmin()`, which checks the signed-in user against `ADMIN_EMAIL`.
+- New sign-ups are disabled in Supabase Auth.
+- Comments are length-limited in the database, links are rejected, and a honeypot field catches simple bots.
+- Markdown is rendered without raw HTML, and the share-preview JSON-LD is escaped.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run it locally
 
-## Learn More
+```bash
+git clone https://github.com/PrishaThapar11/bugbears-bookshelf-new.git
+cd bugbears-bookshelf-new
+npm install
+cp .env.example .env.local   # then fill in your own values
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open http://localhost:3000.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Name | Needed | What it is |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Supabase anon (public) key |
+| `ADMIN_EMAIL` | yes | The only email allowed into `/admin` (server-side only) |
+| `RESEND_API_KEY` | no | Enables comment alert emails |
+| `ALERT_EMAIL` | no | Where the alerts are sent |
 
-## Deploy on Vercel
+### Database
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Tables: `posts`, `comments`, `reading_list`, and a public storage bucket `covers`. The comment moderation policies are in [`supabase/comments-approve-first.sql`](supabase/comments-approve-first.sql).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run lint` | Lint the code |
+| `node scripts/make-og-images.mjs` | Make 1200x630 share images from `public/images` |
+
+## Quality checks
+
+GitHub Actions runs lint and a production build on every push and pull request, and Dependabot opens weekly dependency updates.
+
+## Roadmap
+
+- [ ] Upgrade to a patched Next.js major version
+- [ ] Unit tests for the pure helpers (`slugify`, `parseTags`, search sanitiser)
+- [ ] Custom domain and sending email from it
+- [ ] Newsletter sign-up

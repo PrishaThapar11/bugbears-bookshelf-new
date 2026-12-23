@@ -28,7 +28,7 @@ function CommentRow({ c }) {
           </form>
         ) : (
           <form action={approveComment.bind(null, c.id)}>
-            <button type="submit" className="btn btn--small">Show again</button>
+            <button type="submit" className="btn btn--small">Approve</button>
           </form>
         )}
         <form action={deleteComment.bind(null, c.id)}>
@@ -63,20 +63,17 @@ export default async function CommentsAdminPage({ searchParams }) {
         <p className="error-msg">{error?.message ?? searchParams.error}</p>
       )}
 
+      <h2 className="admin__subtitle">Waiting for approval or hidden ({hidden.length})</h2>
+      {hidden.length === 0 && <p>Nothing waiting.</p>}
+      {hidden.map((c) => (
+        <CommentRow key={c.id} c={c} />
+      ))}
+
       <h2 className="admin__subtitle">Live on the site ({live.length})</h2>
       {live.length === 0 && <p>No comments yet.</p>}
       {live.map((c) => (
         <CommentRow key={c.id} c={c} />
       ))}
-
-      {hidden.length > 0 && (
-        <>
-          <h2 className="admin__subtitle">Hidden ({hidden.length})</h2>
-          {hidden.map((c) => (
-            <CommentRow key={c.id} c={c} />
-          ))}
-        </>
-      )}
     </>
   );
 }
