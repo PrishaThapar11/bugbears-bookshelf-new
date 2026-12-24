@@ -85,7 +85,7 @@ Open http://localhost:3000.
 
 ### Database
 
-Tables: `posts`, `comments`, `reading_list`, and a public storage bucket `covers`. The comment moderation policies are in [`supabase/comments-approve-first.sql`](supabase/comments-approve-first.sql).
+Tables: `posts`, `comments`, `reading_list`, and a public storage bucket `covers`. The full schema, including the Row Level Security policies, is in [`supabase/schema.sql`](supabase/schema.sql). Replace `you@example.com` in it with your admin email before running it in the Supabase SQL Editor.
 
 ## Scripts
 
