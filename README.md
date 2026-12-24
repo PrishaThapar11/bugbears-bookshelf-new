@@ -1,4 +1,5 @@
 # Bugbear's Bookshelf
+![CI](https://github.com/PrishaThapar11/bugbears-bookshelf-new/actions/workflows/ci.yml/badge.svg)
 
 A personal book-review and essay blog with a dark-academia "library" design, built from scratch with Next.js and Supabase.
 
@@ -49,9 +50,17 @@ flowchart LR
 - The Supabase anon key is public by design. **Row Level Security is what protects the data**: the public can only read published posts, approved comments and the reading list, and can only insert unapproved comments. Only the admin account can write anything else, including cover uploads.
 - Every admin page and server action calls `requireAdmin()`, which checks the signed-in user against `ADMIN_EMAIL`.
 - New sign-ups are disabled in Supabase Auth.
-- Comments are length-limited in the database, links are rejected, and a honeypot field catches simple bots.
+- Comments are length-limited in the database and links are rejected.
 - Markdown is rendered without raw HTML, and the share-preview JSON-LD is escaped.
 
+## Decisions I made
+
+- **Server Actions for the admin:** no separate API to build and maintain.
+- **Row Level Security as the real lock:** the Supabase key in the browser is public by design, so database policies decide who can read and write. The server checks the admin again on top.
+- **Comments held for approval:** visitors can only insert comments marked unapproved, even if they call the API directly.
+- **Posts live in Postgres, not in git:** easy to write from the admin page, but it means I need backups.
+- **Markdown rendered without raw HTML:** so a post can't inject scripts.
+- 
 ## Run it locally
 
 ```bash
