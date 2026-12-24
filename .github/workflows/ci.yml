@@ -3,7 +3,15 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - 'supabase/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - 'supabase/**'
 
 jobs:
   lint-and-build:
@@ -16,7 +24,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run build
+      - name: Build (retries, because fetching Google Fonts sometimes fails)
+        run: |
+          for attempt in 1 2 3; do
+            npm run build && exit 0
+            echo "Build failed (attempt $attempt), retrying in 15s..."
+            sleep 15
+          done
+          exit 1
         env:
           # Dummy values so the build can run without real keys
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
