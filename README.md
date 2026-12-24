@@ -106,3 +106,6 @@ GitHub Actions runs lint and a production build on every push and pull request, 
 - [ ] Unit tests for the pure helpers (`slugify`, `parseTags`, search sanitiser)
 - [ ] Custom domain and sending email from it
 - [ ] Newsletter sign-up
+
+## License
+The code is MIT licensed. The writing and images on the site are © Prisha Thapar and aren't covered by that license.
